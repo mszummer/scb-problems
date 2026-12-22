@@ -1,0 +1,34 @@
+{
+  "services": [
+    { "name": "requests", "primitive": "queue",
+      "workload": { "read_qps": 48, "write_qps": 113, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } },
+    { "name": "streams", "primitive": "queue",
+      "workload": { "read_qps": 48, "write_qps": 113, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } },
+    { "name": "frames", "primitive": "queue",
+      "workload": { "read_qps": 48, "write_qps": 113, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } },
+    { "name": "wakes", "primitive": "queue",
+      "workload": { "read_qps": 48, "write_qps": 113, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } },
+    { "name": "state", "primitive": "ape",
+      "workload": { "read_qps": 262, "write_qps": 73, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } },
+    { "name": "index", "primitive": "store",
+      "workload": { "read_qps": 262, "write_qps": 73, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 0 } }
+  ],
+  "applications": [{
+    "name": "order_fulfilment",
+    "artifact_key": "apps/order_fulfilment@v1",
+    "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "bindings": [
+      { "handle": "requests", "kind": "queue", "service": "requests" },
+      { "handle": "streams", "kind": "queue", "service": "streams" },
+      { "handle": "frames", "kind": "queue", "service": "frames" },
+      { "handle": "wakes", "kind": "queue", "service": "wakes" },
+      { "handle": "state", "kind": "ape", "service": "state" },
+      { "handle": "index", "kind": "store", "service": "index" }
+    ],
+    "routes": [
+      { "prefix": "/", "binding": "requests", "kind": "api", "forward_headers": ["if-match"] },
+      { "prefix": "/streams/", "binding": "streams", "kind": "stream" }
+    ],
+    "compute": { "memory_mb": 256, "cpu_percent": 50 }
+  }]
+}
