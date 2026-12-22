@@ -218,9 +218,9 @@ such a run:
   the 11 full-arc tasks start on an empty store (no cross-version migration
   code). They include the standalone redelivery/refusal-idempotency and duplicate
   stream-opening fixes (verified across all checkpoints).
-- **Hard-evaluation harness is not in this repository yet.** The `pytest` suites
-  run directly from this branch; the separate fault-injection, efficiency,
-  failover-pause, and differential-fuzzing harness is tracked separately.
+- **Hard-evaluation harness.** Beyond the standard `pytest` suites, the
+  self-contained fault-injection, efficiency, failover-pause, upgrade, and
+  differential-fuzzing harness lives in [`ferrite_eval/`](ferrite_eval/README.md).
 - **Minor specification ambiguities** observed during blind-solver evaluation
   (left unchanged here to keep specs and tests aligned): `ledger_core` cp 6
   `{"convert": 5}` without `currency` field-name precedence; `stream_engine` cp 1

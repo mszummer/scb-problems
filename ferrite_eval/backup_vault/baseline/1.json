@@ -1,0 +1,70 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 14.17125,
+    "kB": 30.70838375,
+    "cpu_ms": 1.4625000000000004,
+    "right": 1.0,
+    "req_s": 40.03707627842168,
+    "p99_ms": 90.25340199877974
+   },
+   "small, busy": {
+    "calls": 15.521333333333333,
+    "kB": 34.069708,
+    "cpu_ms": 1.4666666666666666,
+    "right": 1.0,
+    "req_s": 137.95153937125303,
+    "p99_ms": 392.4350710003637
+   },
+   "large, steady": {
+    "calls": 14.21625,
+    "kB": 31.92024125,
+    "cpu_ms": 1.3749999999999996,
+    "right": 1.0,
+    "req_s": 39.41430683926542,
+    "p99_ms": 425.99866700038547
+   },
+   "large, busy": {
+    "calls": 15.06,
+    "kB": 34.808108,
+    "cpu_ms": 1.4333333333333336,
+    "right": 1.0,
+    "req_s": 74.51907152496673,
+    "p99_ms": 718.1903279997641
+   }
+  },
+  "audit": {
+   "every confirmed snapshot is there once, and nothing else": "ok",
+   "every snapshot can be restored": "ok",
+   "the numbers are those of the snapshots": "ok",
+   "every answer fits one moment": "ok",
+   "nothing is left open": "ok",
+   "space that nobody needs is free": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "pause": {
+  "score": 1.0,
+  "measures": {
+   "while instances die": {
+    "worst_s": 0.18595119199744659,
+    "p99_s": 0.15437095700326608,
+    "p50_ms": 2.87704799848143,
+    "over_1_s": 0,
+    "kills": 6,
+    "unknown": 0
+   }
+  },
+  "checks": {
+   "every confirmed snapshot is there once, and nothing else": "ok",
+   "every snapshot can be restored": "ok",
+   "the numbers are those of the snapshots": "ok",
+   "every answer fits one moment": "ok",
+   "nothing is left open": "ok",
+   "space that nobody needs is free": "ok",
+   "every answer was right": "ok"
+  }
+ }
+}

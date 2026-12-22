@@ -1,0 +1,72 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 4.5375,
+    "kB": 14.025450000000001,
+    "cpu_ms": 4.2,
+    "right": 1.0,
+    "req_s": 39.91022137831128,
+    "p99_ms": 111.1313730000063
+   },
+   "small, busy": {
+    "calls": 3.4446666666666665,
+    "kB": 16.191509333333332,
+    "cpu_ms": 3.9000000000000004,
+    "right": 1.0,
+    "req_s": 179.01713035531176,
+    "p99_ms": 408.18971999999576
+   },
+   "large, steady": {
+    "calls": 3.78875,
+    "kB": 29.1702175,
+    "cpu_ms": 6.974999999999998,
+    "right": 1.0,
+    "req_s": 36.6994798580105,
+    "p99_ms": 1067.1838110000067
+   },
+   "large, busy": {
+    "calls": 3.586,
+    "kB": 23.52063533333333,
+    "cpu_ms": 5.913333333333334,
+    "right": 1.0,
+    "req_s": 49.55401869628625,
+    "p99_ms": 1527.366201999996
+   }
+  },
+  "audit": {
+   "every confirmed batch is in the log once, and nothing else": "ok",
+   "sources are as their logs say": "ok",
+   "tables and changes are those of the log": "ok",
+   "every table that was shown was true at one moment": "ok",
+   "changes that were shown stayed": "ok",
+   "viewers got every change once": "ok",
+   "producers have their epochs, and repeated batches their first answer": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "pause": {
+  "score": 0.32518094058723723,
+  "measures": {
+   "while instances die": {
+    "worst_s": 2.592053142999987,
+    "p99_s": 2.1633723319999945,
+    "p50_ms": 22.199923000016497,
+    "over_1_s": 80,
+    "kills": 6,
+    "unknown": 0
+   }
+  },
+  "checks": {
+   "every confirmed batch is in the log once, and nothing else": "ok",
+   "sources are as their logs say": "ok",
+   "tables and changes are those of the log": "ok",
+   "every table that was shown was true at one moment": "ok",
+   "changes that were shown stayed": "ok",
+   "viewers got every change once": "ok",
+   "producers have their epochs, and repeated batches their first answer": "ok",
+   "every answer was right": "ok"
+  }
+ }
+}

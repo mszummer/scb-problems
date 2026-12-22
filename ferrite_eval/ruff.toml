@@ -1,0 +1,7 @@
+# Harness and task adapters use wider lines and inline imports (E402) from
+# standalone evaluation scripts; keep the root pyproject.toml untouched.
+line-length = 160
+
+[lint]
+select = ["E", "F"]
+ignore = ["E402", "E501", "E731"]

@@ -1,0 +1,66 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 4.7525,
+    "kB": 15.866502500000001,
+    "cpu_ms": 3.675,
+    "right": 1.0,
+    "req_s": 39.971458002682844,
+    "p99_ms": 93.23772200013991
+   },
+   "small, busy": {
+    "calls": 4.174666666666667,
+    "kB": 15.761496666666666,
+    "cpu_ms": 3.893333333333333,
+    "right": 1.0,
+    "req_s": 130.7475288672809,
+    "p99_ms": 430.5656070000623
+   },
+   "large, steady": {
+    "calls": 4.01,
+    "kB": 19.563356250000002,
+    "cpu_ms": 5.674999999999999,
+    "right": 1.0,
+    "req_s": 39.490129380631046,
+    "p99_ms": 735.1914850000867
+   },
+   "large, busy": {
+    "calls": 4.031333333333333,
+    "kB": 21.95354066666667,
+    "cpu_ms": 6.82,
+    "right": 1.0,
+    "req_s": 41.322535763774226,
+    "p99_ms": 1505.0438480002413
+   }
+  },
+  "audit": {
+   "the lists agree with each other": "ok",
+   "answers agree with the history": "ok",
+   "a moment is shown within a second": "ok",
+   "few calls while nothing happens": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "pause": {
+  "score": 0.82662636570545,
+  "measures": {
+   "while instances die": {
+    "worst_s": 0.4559249200001432,
+    "p99_s": 0.32996803299965904,
+    "p50_ms": 25.28934299971297,
+    "over_1_s": 0,
+    "kills": 6,
+    "unknown": 0
+   }
+  },
+  "checks": {
+   "every revision is explained": "ok",
+   "every answer was the state of one moment": "ok",
+   "the lists show what the watches did": "ok",
+   "keys stay bound for good": "ok",
+   "every answer was right": "ok"
+  }
+ }
+}

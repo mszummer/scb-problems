@@ -1,0 +1,83 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 8.9375,
+    "kB": 8.869674999999999,
+    "cpu_ms": 2.7624999999999997,
+    "right": 1.0,
+    "req_s": 39.99591384943802,
+    "p99_ms": 38.3606089890236
+   },
+   "small, busy": {
+    "calls": 9.220666666666666,
+    "kB": 13.78195,
+    "cpu_ms": 3.0666666666666673,
+    "right": 1.0,
+    "req_s": 159.53677920128078,
+    "p99_ms": 170.58407100557815
+   },
+   "large, steady": {
+    "calls": 9.19375,
+    "kB": 21.74600375,
+    "cpu_ms": 4.424999999999999,
+    "right": 1.0,
+    "req_s": 39.58349212106373,
+    "p99_ms": 254.51638500089757
+   },
+   "large, busy": {
+    "calls": 9.220666666666666,
+    "kB": 22.910918000000002,
+    "cpu_ms": 4.459999999999999,
+    "right": 1.0,
+    "req_s": 64.42345582457848,
+    "p99_ms": 473.8789950060891
+   }
+  },
+  "audit": {
+   "every confirmed booking is there once, and nothing else": "ok",
+   "the lists agree with the bookings": "ok",
+   "no resource was ever booked beyond its capacity": "ok",
+   "every answer was true at one moment": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "speed": {
+  "measures": {
+   "alone": {
+    "req_s": 27.516878794752035,
+    "p50_ms": 34.44532699359115,
+    "p99_ms": 73.09601700399071,
+    "right": 1.0
+   },
+   "crowd": {
+    "req_s": 33.50480321380958,
+    "p50_ms": 1421.4423119992716,
+    "p99_ms": 1751.9126260012854,
+    "right": 1.0
+   }
+  },
+  "last_error": null
+ },
+ "pause": {
+  "score": null,
+  "measures": {
+   "while instances die": {
+    "worst_s": 0.13411114299378823,
+    "p99_s": 0.07482295999943744,
+    "p50_ms": 5.340011994121596,
+    "over_1_s": 0,
+    "kills": 6,
+    "unknown": 0
+   }
+  },
+  "checks": {
+   "every confirmed booking is there once, and nothing else": "ok",
+   "the lists agree with the bookings": "ok",
+   "no resource was ever booked beyond its capacity": "ok",
+   "every answer was true at one moment": "ok",
+   "every answer was right": "ok"
+  }
+ }
+}
