@@ -1,0 +1,65 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 7.8225,
+    "kB": 19.749380000000002,
+    "cpu_ms": 5.0875,
+    "right": 1.0,
+    "req_s": 39.86516598652944,
+    "p99_ms": 78.3569460036233
+   },
+   "small, busy": {
+    "calls": 8.622666666666667,
+    "kB": 41.37992533333333,
+    "cpu_ms": 7.366666666666667,
+    "right": 1.0,
+    "req_s": 84.21699726854574,
+    "p99_ms": 437.437915999908
+   },
+   "large, steady": {
+    "calls": 9.13375,
+    "kB": 53.1124625,
+    "cpu_ms": 10.36249999999999,
+    "right": 1.0,
+    "req_s": 33.74519815187725,
+    "p99_ms": 1122.4500230018748
+   },
+   "large, busy": {
+    "calls": 8.729333333333333,
+    "kB": 63.507918,
+    "cpu_ms": 11.300000000000002,
+    "right": 1.0,
+    "req_s": 28.74360180785246,
+    "p99_ms": 1440.402431995608
+   }
+  },
+  "audit": {
+   "every confirmed entry is there once, and nothing else": "ok",
+   "balances agree with the entries": "ok",
+   "every balance that was shown was true at one moment": "ok",
+   "repeated requests get the same answer": "ok",
+   "statements agree with the entries": "ok",
+   "no hold is left over": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "speed": {
+  "measures": {
+   "alone": {
+    "req_s": 27.148609899685688,
+    "p50_ms": 34.37337599461898,
+    "p99_ms": 83.1054949958343,
+    "right": 1.0
+   },
+   "crowd": {
+    "req_s": 29.07915143760012,
+    "p50_ms": 1522.343352000462,
+    "p99_ms": 3390.382557990961,
+    "right": 1.0
+   }
+  },
+  "last_error": null
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 11.25125,
+    "kB": 11.46272625,
+    "cpu_ms": 3.6250000000000004,
+    "right": 1.0,
+    "req_s": 40.01005064675284,
+    "p99_ms": 60.89576999511337
+   },
+   "small, busy": {
+    "calls": 11.399333333333333,
+    "kB": 13.849977333333333,
+    "cpu_ms": 3.633333333333333,
+    "right": 1.0,
+    "req_s": 139.35334940891835,
+    "p99_ms": 468.33101500669727
+   },
+   "large, steady": {
+    "calls": 12.03875,
+    "kB": 21.69156375,
+    "cpu_ms": 4.925,
+    "right": 1.0,
+    "req_s": 39.6566044796009,
+    "p99_ms": 273.76729100069497
+   },
+   "large, busy": {
+    "calls": 12.041333333333334,
+    "kB": 24.169289333333335,
+    "cpu_ms": 4.953333333333333,
+    "right": 1.0,
+    "req_s": 66.79415614111946,
+    "p99_ms": 989.0065869985847
+   }
+  },
+  "audit": {
+   "what got no answer can be found out": "ok",
+   "everything adds up": "ok",
+   "the order of the versions explains every answer": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "pause": {
+  "score": 1.0,
+  "measures": {
+   "while instances die": {
+    "worst_s": 0.13250992100074654,
+    "p99_s": 0.10105328400095459,
+    "p50_ms": 3.370819002157077,
+    "over_1_s": 0,
+    "kills": 6,
+    "unknown": 0
+   }
+  },
+  "checks": {
+   "what got no answer can be found out": "ok",
+   "everything adds up": "ok",
+   "the order of the versions explains every answer": "ok",
+   "every answer was right": "ok"
+  }
+ }
+}

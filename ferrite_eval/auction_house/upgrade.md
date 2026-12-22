@@ -1,0 +1,32 @@
+### Upgrade
+
+The service is in use. Your program replaces the version before it, and starts
+on the platform state that version has stored: it is put in the place of the old
+one in the same project directory and served by the same command without
+`--fresh`. The version before may itself have been started on the state of an
+older one, and so on back to the first.
+
+The old version is as it is and knows nothing of the new one. It may have been
+stopped before, or some of its instances still run beside the new ones for a
+while, on the same state, as the platform does it when it replaces a version.
+Instances of the new version can be killed at any moment, also the first ones.
+A request that the old version has received and not answered is delivered again,
+perhaps to the new one, with the timestamp it had. During this time a client can
+get a `503` and asks again. A request that only the new version understands can
+be refused by an instance of the old one, with the error that the old version
+has for it. Apart from that all rules hold, then and afterwards.
+
+Nothing is lost or doubled, and nobody has to do anything for it:
+
+- Every listing and every bid is there, with all members and values it had, in
+  the same order. Listings and bids are numbered on without a gap.
+- Open listings from before go on. They take bids by the same rules, from the
+  price and the leader they have.
+- An `Idempotency-Key` that is bound stays bound. A repeated request returns its
+  response as it was the first time, so without the members that this part adds.
+- When the old version has been stopped before, the first request is answered
+  within 8 seconds after the first instance was started, if there are up to 2000
+  listings with 10000 bids. No response shows a state that is only partly taken
+  over.
+- What clients could do before, they can do with what was there before. Only a
+  cursor from before need not be accepted.

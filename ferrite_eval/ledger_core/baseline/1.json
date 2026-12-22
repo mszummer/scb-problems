@@ -1,0 +1,84 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 6.12375,
+    "kB": 9.232395,
+    "cpu_ms": 2.7375000000000003,
+    "right": 1.0,
+    "req_s": 40.03838019070017,
+    "p99_ms": 61.77099198976066
+   },
+   "small, busy": {
+    "calls": 6.304,
+    "kB": 9.847486666666665,
+    "cpu_ms": 2.453333333333333,
+    "right": 1.0,
+    "req_s": 184.2748451323416,
+    "p99_ms": 228.66539499955252
+   },
+   "large, steady": {
+    "calls": 6.30125,
+    "kB": 10.061227500000001,
+    "cpu_ms": 2.7375000000000016,
+    "right": 1.0,
+    "req_s": 39.835928643061415,
+    "p99_ms": 387.65970400709193
+   },
+   "large, busy": {
+    "calls": 6.332,
+    "kB": 9.108328666666667,
+    "cpu_ms": 2.3466666666666662,
+    "right": 1.0,
+    "req_s": 95.66785585621031,
+    "p99_ms": 535.1939749962185
+   }
+  },
+  "audit": {
+   "every confirmed entry is there once, and nothing else": "ok",
+   "balances agree with the entries": "ok",
+   "every balance that was shown was true at one moment": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "speed": {
+  "measures": {
+   "alone": {
+    "req_s": 38.13134054826689,
+    "p50_ms": 27.768697997089475,
+    "p99_ms": 44.77841401239857,
+    "right": 1.0
+   },
+   "crowd": {
+    "req_s": 40.09425617418028,
+    "p50_ms": 1166.3597730075708,
+    "p99_ms": 1635.1249599974835,
+    "right": 1.0
+   }
+  },
+  "last_error": null
+ },
+ "faults": {
+  "checks": {
+   "every confirmed entry is there once, and nothing else": "ok",
+   "balances agree with the entries": "ok",
+   "every balance that was shown was true at one moment": "ok",
+   "every answer was right": "ok",
+   "everybody was answered": "ok"
+  },
+  "score": 1.0,
+  "faults": {
+   "refuse q.publish": 14,
+   "refuse q.ack": 67,
+   "lose q.publish": 29,
+   "refuse a.multi_get": 44,
+   "stall a.multi_get": 11,
+   "lose a.commit_n_if": 13,
+   "refuse a.commit_n_if": 5,
+   "stall q.publish": 2
+  },
+  "unknown": 2,
+  "p99_s": 1.3295247799978824
+ }
+}

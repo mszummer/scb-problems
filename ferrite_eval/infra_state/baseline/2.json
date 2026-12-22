@@ -1,0 +1,66 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 13.61125,
+    "kB": 33.427525,
+    "cpu_ms": 9.774999999999999,
+    "right": 1.0,
+    "req_s": 39.84119029036918,
+    "p99_ms": 295.26862599959713
+   },
+   "small, busy": {
+    "calls": 9.004666666666667,
+    "kB": 21.622541333333334,
+    "cpu_ms": 5.480000000000001,
+    "right": 1.0,
+    "req_s": 78.2792945643807,
+    "p99_ms": 591.8103460026032
+   },
+   "large, steady": {
+    "calls": 15.5875,
+    "kB": 53.1076975,
+    "cpu_ms": 13.424999999999994,
+    "right": 1.0,
+    "req_s": 19.12154097965722,
+    "p99_ms": 1978.856777001056
+   },
+   "large, busy": {
+    "calls": 16.924666666666667,
+    "kB": 73.76702066666667,
+    "cpu_ms": 17.926666666666666,
+    "right": 1.0,
+    "req_s": 12.330678332755012,
+    "p99_ms": 3197.0140829980664
+   }
+  },
+  "audit": {
+   "every confirmed result is there once, and each was allowed": "ok",
+   "everything that was shown was true at one moment": "ok",
+   "plans, versions and applies are as they were told": "ok",
+   "nothing was given to a claim that got nothing": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "pause": {
+  "score": 0.6743144856243095,
+  "measures": {
+   "while instances die": {
+    "worst_s": 0.7729395919996023,
+    "p99_s": 0.4841630949995306,
+    "p50_ms": 43.415903997811256,
+    "over_1_s": 0,
+    "kills": 6,
+    "unknown": 0
+   }
+  },
+  "checks": {
+   "every confirmed result is there once, and each was allowed": "ok",
+   "everything that was shown was true at one moment": "ok",
+   "plans, versions and applies are as they were told": "ok",
+   "nothing was given to a claim that got nothing": "ok",
+   "every answer was right": "ok"
+  }
+ }
+}

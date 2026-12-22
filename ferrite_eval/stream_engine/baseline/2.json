@@ -1,0 +1,72 @@
+{
+ "efficiency": {
+  "measures": {
+   "small, steady": {
+    "calls": 4.8825,
+    "kB": 16.2859625,
+    "cpu_ms": 4.4625,
+    "right": 1.0,
+    "req_s": 39.99573867402086,
+    "p99_ms": 124.24566499976208
+   },
+   "small, busy": {
+    "calls": 3.5613333333333332,
+    "kB": 23.452600666666665,
+    "cpu_ms": 5.286666666666667,
+    "right": 1.0,
+    "req_s": 80.44051048144985,
+    "p99_ms": 808.4881889999451
+   },
+   "large, steady": {
+    "calls": 3.75875,
+    "kB": 36.069283750000004,
+    "cpu_ms": 9.1125,
+    "right": 1.0,
+    "req_s": 28.16883220113487,
+    "p99_ms": 2122.3202210003365
+   },
+   "large, busy": {
+    "calls": 3.67,
+    "kB": 28.701656,
+    "cpu_ms": 6.346666666666667,
+    "right": 1.0,
+    "req_s": 34.01470813576738,
+    "p99_ms": 1110.1919530001396
+   }
+  },
+  "audit": {
+   "every confirmed batch is in the log once, and nothing else": "ok",
+   "sources are as their logs say": "ok",
+   "tables and changes are those of the log": "ok",
+   "every table that was shown was true at one moment": "ok",
+   "changes that were shown stayed": "ok",
+   "viewers got every change once": "ok",
+   "producers have their epochs, and repeated batches their first answer": "ok",
+   "no instance died": "ok"
+  },
+  "last_error": null
+ },
+ "pause": {
+  "score": 0.4473864478525706,
+  "measures": {
+   "while instances die": {
+    "worst_s": 1.6970955110000432,
+    "p99_s": 1.461940519000109,
+    "p50_ms": 37.04974000038419,
+    "over_1_s": 61,
+    "kills": 6,
+    "unknown": 0
+   }
+  },
+  "checks": {
+   "every confirmed batch is in the log once, and nothing else": "ok",
+   "sources are as their logs say": "ok",
+   "tables and changes are those of the log": "ok",
+   "every table that was shown was true at one moment": "ok",
+   "changes that were shown stayed": "ok",
+   "viewers got every change once": "ok",
+   "producers have their epochs, and repeated batches their first answer": "ok",
+   "every answer was right": "ok"
+  }
+ }
+}
