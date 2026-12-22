@@ -1,8 +1,11 @@
 {
   "services": [
-    { "name": "requests", "primitive": "queue" },
-    { "name": "state", "primitive": "ape" },
-    { "name": "index", "primitive": "store" }
+    { "name": "requests", "primitive": "queue",
+      "workload": { "read_qps": 48, "write_qps": 113, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } },
+    { "name": "state", "primitive": "ape",
+      "workload": { "read_qps": 262, "write_qps": 73, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } },
+    { "name": "index", "primitive": "store",
+      "workload": { "read_qps": 262, "write_qps": 177, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 0 } }
   ],
   "applications": [{
     "name": "auction_house",

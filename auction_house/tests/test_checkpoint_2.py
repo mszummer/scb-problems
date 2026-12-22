@@ -25,7 +25,9 @@ try:
     from ._helpers import create_listing
     from ._helpers import get_listing
     from ._helpers import get_result
+    from ._helpers import in_time
     from ._helpers import post_bid
+    from ._helpers import steady_writers
 except ImportError:  # pragma: no cover
     from _helpers import HOUR_MS
     from _helpers import accept_bid
@@ -37,7 +39,9 @@ except ImportError:  # pragma: no cover
     from _helpers import create_listing
     from _helpers import get_listing
     from _helpers import get_result
+    from _helpers import in_time
     from _helpers import post_bid
+    from _helpers import steady_writers
 
 MINUTE_MS = 60_000
 
@@ -426,6 +430,21 @@ def test_racing_bidders_appear_in_their_views(
         assert entry is not None
         expected = "leading" if bidder == leader else "outbid"
         assert entry["standing"] == expected
+
+
+@pytest.mark.functionality
+def test_rare_status_beside_a_steady_writer(
+    client: httpx.Client, clock
+) -> None:
+    """A filter that matches nothing among many listings comes in time."""
+    now = clock.now()
+    far = now + 1_000 * HOUR_MS
+    ids = [create_listing(client, now, ends_at=far)["id"] for _ in range(2_000)]
+    query = {"status": "closed", "limit": 1, "after": str(ids[0])}
+    with steady_writers(client, now, 1):
+        for _ in range(10):
+            response = in_time(lambda: client.get("/listings", params=query))
+            assert response.json() == {"listings": [], "next": None}
 
 
 # =============================================================================

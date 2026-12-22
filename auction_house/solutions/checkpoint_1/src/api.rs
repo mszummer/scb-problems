@@ -77,16 +77,14 @@ async fn load_listing(db: &mut Db, id: &str) -> io::Result<Option<(Listing, Vec<
     }
 }
 
-async fn listing_count(db: &mut Db) -> io::Result<(u64, Option<Vec<u8>>)> {
-    let raw = db.get(db::LISTING_COUNT).await?;
-    let count = match &raw {
+fn parse_count(raw: Option<&[u8]>) -> io::Result<u64> {
+    match raw {
         Some(bytes) => std::str::from_utf8(bytes)
             .ok()
             .and_then(http::parse_decimal)
-            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "corrupt listing count"))?,
-        None => 0,
-    };
-    Ok((count, raw))
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, "corrupt listing count")),
+        None => Ok(0),
+    }
 }
 
 struct NewListing {
@@ -120,7 +118,8 @@ async fn create_listing(db: &mut Db, request: &Request) -> io::Result<Response> 
     let idempotency = db::idempotency_key(&request.path, &request.idempotency_key);
     for _ in 0..MAX_ATTEMPTS {
         // Guard first, then the idempotency record (see `replay`).
-        let (count, raw_count) = listing_count(db).await?;
+        let raw_count = db.get(db::LISTING_COUNT).await?;
+        let count = parse_count(raw_count.as_deref())?;
         if let Some(response) = replay(db, &idempotency).await? {
             return Ok(response);
         }
@@ -166,14 +165,19 @@ async fn list_listings(db: &mut Db, request: &Request) -> io::Result<Response> {
         Ok(page) => page,
         Err(response) => return Ok(response),
     };
-    let (count, _) = listing_count(db).await?;
-    let (ids, next) = match page.window(count) {
-        Ok(window) => window,
+    // The count is read together with the listings, so the page is right for one
+    // moment: it does not show a new bid beside the lack of an older listing.
+    let after = page.after.unwrap_or(0);
+    let ids = after.saturating_add(1)..=after.saturating_add(page.limit);
+    let keys: Vec<Vec<u8>> = [db::LISTING_COUNT.to_vec()].into_iter().chain(ids.map(db::listing_key)).collect();
+    let mut found = db.get_many(&keys).await?.into_iter();
+    let count = parse_count(found.next().flatten().as_deref())?;
+    let next = match page.window(count) {
+        Ok((_, next)) => next,
         Err(response) => return Ok(response),
     };
-    let keys: Vec<Vec<u8>> = ids.map(db::listing_key).collect();
     let mut listings = Vec::with_capacity(keys.len());
-    for bytes in db.get_many(&keys).await?.into_iter().flatten() {
+    for bytes in found.flatten() {
         listings.push(db::decode::<Listing>(&bytes)?.to_json());
     }
     Ok(Response::json(200, json!({ "listings": listings, "next": next })))

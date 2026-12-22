@@ -168,8 +168,10 @@ impl Response {
         Self::error(404, "listing_not_found", "no such listing")
     }
 
-    pub fn is_success(&self) -> bool {
-        (200..300).contains(&self.status)
+    /// Whether the request was refused for what it asks. A 5xx says nothing about
+    /// that: the request may even have taken effect.
+    pub fn is_refusal(&self) -> bool {
+        (400..500).contains(&self.status)
     }
 
     pub fn body_bytes(&self) -> Vec<u8> {

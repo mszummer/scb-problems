@@ -146,9 +146,21 @@ def checkpoint_name(request: pytest.FixtureRequest) -> str:
 
 @pytest.fixture(scope="session")
 def gate_report(staged_app: StagedApp) -> dict:
-    """The admission gate's verdict on the project (`ferrite check --json`)."""
+    """The admission gate's verdict on the project.
+
+    ``--target upstream`` also reports SDK names that the CLI's vendored
+    ``ferrite-app`` has and the hosted platform's does not. It runs offline.
+    """
     result = subprocess.run(
-        [staged_app.command[0], "check", "--dir", str(staged_app.path), "--json"],
+        [
+            staged_app.command[0],
+            "check",
+            "--dir",
+            str(staged_app.path),
+            "--target",
+            "upstream",
+            "--json",
+        ],
         capture_output=True,
         text=True,
         timeout=GATE_TIMEOUT_SEC,

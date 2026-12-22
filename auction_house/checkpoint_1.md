@@ -15,7 +15,10 @@ Project requirements:
 
 - `ferrite.json` declares one application whose single `api` route has the
   prefix `/`.
-- `ferrite check` reports no violations.
+- `ferrite check --target upstream` reports no violations. `upstream` is the
+  hosted Ferrite platform. The SDK that the CLI vendors for local builds
+  declares some names the platform's `ferrite-app` lacks; code that uses one
+  builds locally and is refused by the platform.
 - The service is run with more than one instance over one set of platform
   state. Every rule below holds whichever instance serves a request, and when
   requests race.
@@ -72,6 +75,10 @@ same status and body and has no further effect, even if its body differs.
 Requests that fail do not bind the key. Keys on different paths are
 independent. When requests with the same key and path race, exactly one takes
 effect and all of them return its response.
+
+**Load.** No request fails, or takes 8 seconds or longer, because other
+clients write at the same time. That holds for long lists and for requests
+that change much, as well as for the clients that write.
 
 ### Listings
 

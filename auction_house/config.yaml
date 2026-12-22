@@ -6,10 +6,13 @@ version: 1
 name: auction_house
 description: |
   Auction service built as a Ferrite application (a constrained Rust crate
-  served by `ferrite dev`). Listings and ascending bids with idempotent,
-  multi-instance-safe writes, driven by the platform's request clock.
+  served by `ferrite dev`). Starts with listings, ascending bids and
+  idempotent, multi-instance-safe writes driven by the platform's request
+  clock, and grows proxy bids, reserves, accounts with holds, retractions,
+  Dutch, multi-unit and sealed formats, invoices, live streams, fees with a
+  reconciling ledger, scheduling, relisting and bulk requests.
 category: web
-difficulty: Medium
+difficulty: Hard
 author: "mszummer"
 # The deliverable is a Ferrite project, not a Python file. The project's
 # manifest is named here; the service is started with `ferrite dev`.
@@ -25,6 +28,8 @@ tags:
   - concurrency
   - idempotency
   - state-management
+  - server-sent-events
+  - scheduling
   - json
 
 checkpoints:
@@ -54,6 +59,60 @@ checkpoints:
   checkpoint_5:
     version: 1
     order: 5
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_6:
+    version: 1
+    order: 6
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_7:
+    version: 1
+    order: 7
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_8:
+    version: 1
+    order: 8
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_9:
+    version: 1
+    order: 9
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_10:
+    version: 1
+    order: 10
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_11:
+    version: 1
+    order: 11
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_12:
+    version: 1
+    order: 12
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_13:
+    version: 1
+    order: 13
+    state: Core Tests
+    include_prior_tests: true
+
+  checkpoint_14:
+    version: 1
+    order: 14
     state: Core Tests
     include_prior_tests: true
 

@@ -24,9 +24,11 @@ try:
     from ._helpers import collect_pages
     from ._helpers import create_listing
     from ._helpers import get_listing
+    from ._helpers import in_time
     from ._helpers import listing_payload
     from ._helpers import post_bid
     from ._helpers import post_listing
+    from ._helpers import steady_writers
 except ImportError:  # pragma: no cover
     from _helpers import HOUR_MS
     from _helpers import accept_bid
@@ -35,9 +37,11 @@ except ImportError:  # pragma: no cover
     from _helpers import collect_pages
     from _helpers import create_listing
     from _helpers import get_listing
+    from _helpers import in_time
     from _helpers import listing_payload
     from _helpers import post_bid
     from _helpers import post_listing
+    from _helpers import steady_writers
 
 MAX_MONEY = 1_000_000_000_000
 
@@ -60,9 +64,11 @@ def _race(send: Callable[[int], httpx.Response]) -> list[httpx.Response]:
 
 
 def test_admission_gate_is_clean(gate_report: dict[str, Any]) -> None:
-    """The project passes `ferrite check` with no violations."""
+    """The project passes `ferrite check --target upstream`."""
     assert gate_report["gate"] == [], gate_report["gate"]
     assert gate_report["spec"] == [], gate_report["spec"]
+    missing = gate_report["upstream_sdk"]["findings"]
+    assert missing == [], missing
     assert gate_report["ok"] is True, gate_report
 
 
@@ -538,6 +544,29 @@ def test_racing_rising_bids_stay_consistent(
     assert after["bid_count"] == len(accepted)
     assert after["current_price"] == amounts[-1] == 290
     assert after["leader"] == history[-1]["bidder"]
+
+
+@pytest.mark.functionality
+def test_long_pages_beside_a_steady_writer(
+    client: httpx.Client, clock
+) -> None:
+    """The longest pages come in time while somebody else writes."""
+    now = clock.now()
+    ids = [create_listing(client, now)["id"] for _ in range(201)]
+    for step in range(200):
+        accept_bid(client, ids[0], f"page-{step % 3}", 100 + 10 * step)
+    listings = {"limit": 200, "after": str(ids[0])}
+    with steady_writers(client, now, 1):
+        for _ in range(10):
+            response = in_time(lambda: client.get("/listings", params=listings))
+            found = [entry["id"] for entry in response.json()["listings"]]
+            assert found == ids[1:]
+            response = in_time(
+                lambda: client.get(
+                    f"/listings/{ids[0]}/bids", params={"limit": 200}
+                )
+            )
+            assert len(response.json()["bids"]) == 200
 
 
 # =============================================================================

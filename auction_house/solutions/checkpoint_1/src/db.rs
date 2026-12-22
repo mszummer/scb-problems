@@ -14,7 +14,7 @@ use ferrite_app::client::ApeClusterClient;
 use ferrite_app::crypto;
 use ferrite_app::serde::de::DeserializeOwned;
 use ferrite_app::serde::Serialize;
-use ferrite_app::serde_json;
+use ferrite_app::{serde_json, tracing};
 
 /// The key holding the number of listings created so far.
 pub const LISTING_COUNT: &[u8] = b"meta/listing_count";
@@ -33,7 +33,7 @@ pub fn idempotency_key(path: &str, key: &str) -> Vec<u8> {
     scope.extend_from_slice(path.as_bytes());
     scope.push(0);
     scope.extend_from_slice(key.as_bytes());
-    format!("idem/{}", crypto::hex_encode(&crypto::sha256(&scope))).into_bytes()
+    format!("idem/{}", crypto::hex(&crypto::sha256(&scope))).into_bytes()
 }
 
 pub fn encode<T: Serialize>(record: &T) -> io::Result<Vec<u8>> {
@@ -67,7 +67,12 @@ impl Db {
     }
 
     /// Commit `entries` together if `guard` still holds `expected`
-    /// (`None` = absent). Returns whether the commit was applied.
+    /// (`None` = absent). Returns whether the commit is known to have applied.
+    ///
+    /// When the platform fails, that stays open. The caller begins again then, as
+    /// after a lost race: it finds the response it has bound if the commit did
+    /// apply. If not, the next commit changes the guard, and this one cannot apply
+    /// any more.
     pub async fn commit_if(
         &mut self,
         guard: &[u8],
@@ -78,6 +83,14 @@ impl Db {
             .iter()
             .map(|(key, value)| (key.as_slice(), value.as_slice()))
             .collect();
-        Ok(self.ape.commit_n_if(guard, expected, &borrowed).await?.is_ok())
+        match self.ape.commit_n_if(guard, expected, &borrowed).await {
+            Ok(applied) => Ok(applied.is_ok()),
+            // It was never sent.
+            Err(error) if error.kind() == io::ErrorKind::InvalidInput => Err(error),
+            Err(error) => {
+                tracing::warn!("a commit whose outcome is unknown: {error}");
+                Ok(false)
+            }
+        }
     }
 }

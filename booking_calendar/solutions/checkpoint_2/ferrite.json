@@ -1,0 +1,21 @@
+{
+  "services": [
+    { "name": "requests", "primitive": "queue",
+      "workload": { "read_qps": 48, "write_qps": 113, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } },
+    { "name": "state", "primitive": "ape",
+      "workload": { "read_qps": 262, "write_qps": 73, "record_size_kb": 1, "keying": "PerKey", "hot_set_gib": 1 } }
+  ],
+  "applications": [{
+    "name": "booking_calendar",
+    "artifact_key": "apps/booking_calendar@v1",
+    "artifact_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "bindings": [
+      { "handle": "requests", "kind": "queue", "service": "requests" },
+      { "handle": "state", "kind": "ape", "service": "state" }
+    ],
+    "routes": [
+      { "prefix": "/", "binding": "requests", "kind": "api" }
+    ],
+    "compute": { "memory_mb": 256, "cpu_percent": 50 }
+  }]
+}
